@@ -3,7 +3,8 @@ extends RefCounted
 ## Fixed-step simulation driver. One step() = one simulated day:
 ##   1. the larder produces today's stock,
 ##   2. villagers eat from it (EatingRule),
-##   3. each villager ends the day (history, store loss, conditions).
+##   3. each villager ends the day (history, store loss, conditions),
+##   4. every 7th day, a TribeReport is added to `reports`.
 ## Stock is local to step(), so leftovers are discarded (SIMPLIFICATIONS S11).
 ## All randomness goes through `rng`, seeded at construction.
 
@@ -12,6 +13,8 @@ var day: int = 0
 var rng := RandomNumberGenerator.new()
 var larder := Larder.new()
 var villagers: Array[Villager] = []
+## One TribeReport per completed week, oldest first.
+var reports: Array[TribeReport] = []
 
 
 func _init(database: NutritionDB, seed_value: int = 0) -> void:
@@ -34,6 +37,8 @@ func step() -> Array[String]:
 	for v: Villager in villagers:
 		for e: String in v.end_day():
 			events.append("%s: %s" % [v.villager_name, e])
+	if day % IntakeHistory.WINDOW_DAYS == 0:
+		reports.append(TribeReport.build(day / IntakeHistory.WINDOW_DAYS, villagers, larder.food_ids(), db))
 	return events
 
 

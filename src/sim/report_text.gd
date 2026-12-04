@@ -1,0 +1,78 @@
+class_name ReportText
+extends RefCounted
+## Turns a TribeReport into player-facing text.
+## Copy rules: name what's short and which groups supply it; never call a food
+## bad, never suggest removing a food, never mention weight; suggest adding variety.
+
+
+static func format(report: TribeReport, db: NutritionDB) -> String:
+	var lines: Array[String] = ["Week %d" % report.week]
+	for f: TribeReport.Finding in report.findings:
+		var nutrient: NutrientDef = db.nutrients[f.nutrient_id]
+		lines.append("  " + _status_line(nutrient, f, report.villager_count))
+		lines.append("    " + _advice_line(nutrient, f, db))
+	if not report.enough_for_all.is_empty():
+		var names: Array[String] = []
+		for nutrient_id: String in report.enough_for_all:
+			names.append(_lower_first(db.nutrients[nutrient_id].display_name))
+		lines.append("  Everyone is getting enough %s." % _join(names))
+	return "\n".join(lines)
+
+
+static func _status_line(nutrient: NutrientDef, f: TribeReport.Finding, n: int) -> String:
+	var name := _upper_first(nutrient.display_name)
+	if f.low == 0:
+		return "%s: getting by for %d of %d." % [name, f.getting_by, n]
+	if f.getting_by == 0:
+		return "%s: low for %d of %d." % [name, f.low, n]
+	return "%s: low for %d of %d, getting by for %d." % [name, f.low, n, f.getting_by]
+
+
+static func _advice_line(nutrient: NutrientDef, f: TribeReport.Finding, db: NutritionDB) -> String:
+	var nutrient_name := _lower_first(nutrient.display_name)
+	match f.kind:
+		TribeReport.Kind.NOT_ENOUGH_FOOD:
+			return "The larder doesn't produce enough food for everyone. More food sources would help."
+		TribeReport.Kind.NEED_MORE:
+			return "%s supply %s. More portions would help." % [
+				_upper_first(_join(_food_names(f.larder_food_ids, db))), nutrient_name]
+		TribeReport.Kind.WRONG_FOOD_IN_GROUP:
+			return "Your %s (%s) don't supply much %s. %s do." % [
+				_lower_first(_join(_group_names(f.suggested_group_ids, db))),
+				_join(_food_names(f.larder_food_ids, db)), nutrient_name,
+				_upper_first(_join(_food_names(f.suggested_food_ids, db)))]
+	# NONE_IN_LARDER
+	if f.suggested_group_ids.is_empty():
+		return "No food in the larder supplies %s." % nutrient_name
+	return "%s supply %s (for example %s). Your larder has none of them." % [
+		_upper_first(_join(_group_names(f.suggested_group_ids, db))), nutrient_name,
+		_join(_food_names(f.suggested_food_ids, db))]
+
+
+static func _food_names(ids: Array[String], db: NutritionDB) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ids:
+		out.append(_lower_first(db.get_food(id).display_name))
+	return out
+
+
+static func _group_names(ids: Array[String], db: NutritionDB) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ids:
+		out.append(db.groups[id].display_name)
+	return out
+
+
+## "a", "a and b", "a, b and c".
+static func _join(items: Array[String]) -> String:
+	if items.size() <= 1:
+		return "".join(items)
+	return ", ".join(items.slice(0, items.size() - 1)) + " and " + items[-1]
+
+
+static func _lower_first(s: String) -> String:
+	return s.left(1).to_lower() + s.substr(1) if not s.is_empty() else s
+
+
+static func _upper_first(s: String) -> String:
+	return s.left(1).to_upper() + s.substr(1) if not s.is_empty() else s
