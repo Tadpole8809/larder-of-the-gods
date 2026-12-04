@@ -48,3 +48,41 @@ func test_groups_supplying_protein() -> void:
 
 func test_unknown_nutrient_supplies_nothing() -> void:
 	assert_eq(SourceRule.foods_supplying(db, "nope"), [] as Array[String])
+
+
+# --- Real data (data/*.json) ---------------------------------------------
+
+func _real_nutrients(real: NutritionDB) -> Array[NutrientDef]:
+	var out: Array[NutrientDef] = []
+	for n: NutrientDef in real.nutrients.values():
+		if not n.exclude_from_source_rule:
+			out.append(n)
+	return out
+
+
+func test_every_group_supplies_something() -> void:
+	var real := NutritionDB.load_default()
+	for group_id: String in real.groups:
+		var supplies := false
+		for f: FoodDef in real.foods_in_group(group_id):
+			for n: NutrientDef in _real_nutrients(real):
+				supplies = supplies or SourceRule.is_source(f, n)
+		assert_true(supplies, "%s supplies nothing" % group_id)
+
+
+func test_no_group_supplies_everything() -> void:
+	var real := NutritionDB.load_default()
+	var nutrients := _real_nutrients(real)
+	assert_eq(nutrients.size(), 7)
+	for group_id: String in real.groups:
+		var covered := 0
+		for n: NutrientDef in nutrients:
+			if SourceRule.groups_supplying(real, n.id).has(group_id):
+				covered += 1
+		assert_lt(covered, nutrients.size(), "%s covers all nutrients" % group_id)
+
+
+func test_every_nutrient_has_a_supplier() -> void:
+	var real := NutritionDB.load_default()
+	for n: NutrientDef in _real_nutrients(real):
+		assert_false(SourceRule.foods_supplying(real, n.id).is_empty(), "nothing supplies %s" % n.id)
