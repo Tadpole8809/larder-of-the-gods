@@ -2,67 +2,22 @@
   "schema_version": 1,
   "foods": [
     {
-      "id": "orange",
-      "display_name": "Orange",
-      "group_id": "fruits",
-      "portion_g": 100.0,
-      "portion_description": "100 g",
-      "fdc_id": 169097,
-      "fdc_description": "Oranges, raw, all commercial varieties",
+      "id": "oats",
+      "display_name": "Oatmeal",
+      "group_id": "grains",
+      "portion_g": 234.0,
+      "portion_description": "1 cup cooked",
+      "fdc_id": 173905,
+      "fdc_description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
       "per_100g": {
-        "vitamin_c": 53.2,
-        "vitamin_a": 11.0
-      },
-      "sources": [
-        "usda_fdc_sr_legacy"
-      ],
-      "todo_verify": []
-    },
-    {
-      "id": "potato",
-      "display_name": "Baked potato",
-      "group_id": "vegetables",
-      "portion_g": 100.0,
-      "portion_description": "100 g",
-      "fdc_id": 170093,
-      "fdc_description": "Potatoes, baked, flesh and skin, without salt",
-      "per_100g": {
-        "vitamin_c": 9.6,
-        "vitamin_a": 1.0
-      },
-      "sources": [
-        "usda_fdc_sr_legacy"
-      ],
-      "todo_verify": []
-    },
-    {
-      "id": "carrot",
-      "display_name": "Carrot",
-      "group_id": "vegetables",
-      "portion_g": 100.0,
-      "portion_description": "100 g",
-      "fdc_id": 170393,
-      "fdc_description": "Carrots, raw",
-      "per_100g": {
-        "vitamin_c": 5.9,
-        "vitamin_a": 835.0
-      },
-      "sources": [
-        "usda_fdc_sr_legacy"
-      ],
-      "todo_verify": []
-    },
-    {
-      "id": "lentils",
-      "display_name": "Lentils",
-      "group_id": "legumes",
-      "portion_g": 100.0,
-      "portion_description": "100 g",
-      "fdc_id": 172421,
-      "fdc_description": "Lentils, mature seeds, cooked, boiled, without salt",
-      "per_100g": {
-        "vitamin_c": 1.5,
-        "vitamin_a": 0.0
+        "energy": 71.0,
+        "protein": 2.54,
+        "fiber": 1.7,
+        "vitamin_c": 0.0,
+        "vitamin_a": 0.0,
+        "folate": 6.0,
+        "iron": 0.9,
+        "calcium": 9.0
       },
       "sources": [
         "usda_fdc_sr_legacy"
@@ -73,13 +28,295 @@
       "id": "white_rice",
       "display_name": "White rice (unenriched)",
       "group_id": "grains",
-      "portion_g": 100.0,
-      "portion_description": "100 g",
+      "portion_g": 158.0,
+      "portion_description": "1 cup cooked",
       "fdc_id": 169757,
       "fdc_description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
       "per_100g": {
+        "energy": 130.0,
+        "protein": 2.69,
+        "fiber": 0.4,
         "vitamin_c": 0.0,
-        "vitamin_a": 0.0
+        "vitamin_a": 0.0,
+        "folate": 3.0,
+        "iron": 0.2,
+        "calcium": 10.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "lentils",
+      "display_name": "Lentils",
+      "group_id": "legumes",
+      "portion_g": 198.0,
+      "portion_description": "1 cup cooked",
+      "fdc_id": 172421,
+      "fdc_description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "per_100g": {
+        "energy": 116.0,
+        "protein": 9.02,
+        "fiber": 7.9,
+        "vitamin_c": 1.5,
+        "vitamin_a": 0.0,
+        "folate": 181.0,
+        "iron": 3.33,
+        "calcium": 19.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "chickpeas",
+      "display_name": "Chickpeas",
+      "group_id": "legumes",
+      "portion_g": 164.0,
+      "portion_description": "1 cup cooked",
+      "fdc_id": 173757,
+      "fdc_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "per_100g": {
+        "energy": 164.0,
+        "protein": 8.86,
+        "fiber": 7.6,
+        "vitamin_c": 1.3,
+        "vitamin_a": 1.0,
+        "folate": 172.0,
+        "iron": 2.89,
+        "calcium": 49.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "almonds",
+      "display_name": "Almonds",
+      "group_id": "nuts_seeds",
+      "portion_g": 28.35,
+      "portion_description": "1 oz (about 22 kernels)",
+      "fdc_id": 170158,
+      "fdc_description": "Nuts, almonds, dry roasted, without salt added",
+      "per_100g": {
+        "energy": 598.0,
+        "protein": 20.96,
+        "fiber": 10.9,
+        "vitamin_c": 0.0,
+        "vitamin_a": 0.0,
+        "folate": 55.0,
+        "iron": 3.73,
+        "calcium": 268.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "sunflower_seeds",
+      "display_name": "Sunflower seeds",
+      "group_id": "nuts_seeds",
+      "portion_g": 28.35,
+      "portion_description": "1 oz",
+      "fdc_id": 170563,
+      "fdc_description": "Seeds, sunflower seed kernels, dry roasted, without salt",
+      "per_100g": {
+        "energy": 582.0,
+        "protein": 19.33,
+        "fiber": 11.1,
+        "vitamin_c": 1.4,
+        "vitamin_a": 0.0,
+        "folate": 237.0,
+        "iron": 3.8,
+        "calcium": 70.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "carrot",
+      "display_name": "Carrot",
+      "group_id": "vegetables",
+      "portion_g": 61.0,
+      "portion_description": "1 medium",
+      "fdc_id": 170393,
+      "fdc_description": "Carrots, raw",
+      "per_100g": {
+        "energy": 41.0,
+        "protein": 0.93,
+        "fiber": 2.8,
+        "vitamin_c": 5.9,
+        "vitamin_a": 835.0,
+        "folate": 19.0,
+        "iron": 0.3,
+        "calcium": 33.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "spinach",
+      "display_name": "Spinach",
+      "group_id": "vegetables",
+      "portion_g": 180.0,
+      "portion_description": "1 cup cooked",
+      "fdc_id": 168463,
+      "fdc_description": "Spinach, cooked, boiled, drained, without salt",
+      "per_100g": {
+        "energy": 23.0,
+        "protein": 2.97,
+        "fiber": 2.4,
+        "vitamin_c": 9.8,
+        "vitamin_a": 524.0,
+        "folate": 146.0,
+        "iron": 3.57,
+        "calcium": 136.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "potato",
+      "display_name": "Baked potato",
+      "group_id": "vegetables",
+      "portion_g": 173.0,
+      "portion_description": "1 medium",
+      "fdc_id": 170093,
+      "fdc_description": "Potatoes, baked, flesh and skin, without salt",
+      "per_100g": {
+        "energy": 93.0,
+        "protein": 2.5,
+        "fiber": 2.2,
+        "vitamin_c": 9.6,
+        "vitamin_a": 1.0,
+        "folate": 28.0,
+        "iron": 1.08,
+        "calcium": 15.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "orange",
+      "display_name": "Orange",
+      "group_id": "fruits",
+      "portion_g": 131.0,
+      "portion_description": "1 fruit (2-5/8\" diameter)",
+      "fdc_id": 169097,
+      "fdc_description": "Oranges, raw, all commercial varieties",
+      "per_100g": {
+        "energy": 47.0,
+        "protein": 0.94,
+        "fiber": 2.4,
+        "vitamin_c": 53.2,
+        "vitamin_a": 11.0,
+        "folate": 30.0,
+        "iron": 0.1,
+        "calcium": 40.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "banana",
+      "display_name": "Banana",
+      "group_id": "fruits",
+      "portion_g": 118.0,
+      "portion_description": "1 medium",
+      "fdc_id": 173944,
+      "fdc_description": "Bananas, raw",
+      "per_100g": {
+        "energy": 89.0,
+        "protein": 1.09,
+        "fiber": 2.6,
+        "vitamin_c": 8.7,
+        "vitamin_a": 3.0,
+        "folate": 20.0,
+        "iron": 0.26,
+        "calcium": 5.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "eggs",
+      "display_name": "Egg",
+      "group_id": "animal_foods",
+      "portion_g": 50.0,
+      "portion_description": "1 large",
+      "fdc_id": 173424,
+      "fdc_description": "Egg, whole, cooked, hard-boiled",
+      "per_100g": {
+        "energy": 155.0,
+        "protein": 12.58,
+        "fiber": 0.0,
+        "vitamin_c": 0.0,
+        "vitamin_a": 149.0,
+        "folate": 44.0,
+        "iron": 1.19,
+        "calcium": 50.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "milk",
+      "display_name": "Milk",
+      "group_id": "animal_foods",
+      "portion_g": 244.0,
+      "portion_description": "1 cup",
+      "fdc_id": 172217,
+      "fdc_description": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+      "per_100g": {
+        "energy": 61.0,
+        "protein": 3.15,
+        "fiber": 0.0,
+        "vitamin_c": 0.0,
+        "vitamin_a": 46.0,
+        "folate": 5.0,
+        "iron": 0.03,
+        "calcium": 113.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
+      "todo_verify": []
+    },
+    {
+      "id": "salmon",
+      "display_name": "Salmon",
+      "group_id": "animal_foods",
+      "portion_g": 85.0,
+      "portion_description": "3 oz cooked",
+      "fdc_id": 175168,
+      "fdc_description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "per_100g": {
+        "energy": 206.0,
+        "protein": 22.1,
+        "fiber": 0.0,
+        "vitamin_c": 3.7,
+        "vitamin_a": 69.0,
+        "folate": 34.0,
+        "iron": 0.34,
+        "calcium": 15.0
       },
       "sources": [
         "usda_fdc_sr_legacy"

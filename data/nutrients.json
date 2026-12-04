@@ -14,6 +14,32 @@
       "notes": "Game choice: one reference adult (SIMPLIFICATIONS S9). Energy is fuel for work and daily life; never framed around body weight."
     },
     {
+      "id": "protein",
+      "display_name": "Protein",
+      "unit": "g",
+      "daily_target": 56.0,
+      "sources": [
+        "nasem_dri"
+      ],
+      "todo_verify": [
+        "daily_target"
+      ],
+      "notes": "RDA 56 g (men 19+) / 46 g (women 19+), from 0.8 g/kg. Not confirmed against a primary table this session."
+    },
+    {
+      "id": "fiber",
+      "display_name": "Fiber",
+      "unit": "g",
+      "daily_target": 38.0,
+      "sources": [
+        "nasem_dri"
+      ],
+      "todo_verify": [
+        "daily_target"
+      ],
+      "notes": "AI 38 g (men 19-50) / 25 g (women 19-50), 14 g per 1,000 kcal. Not confirmed against a primary table this session."
+    },
+    {
       "id": "vitamin_c",
       "display_name": "Vitamin C",
       "unit": "mg",
@@ -43,6 +69,39 @@
       ],
       "todo_verify": [],
       "notes": "RDA 900 mcg RAE (men 19+) / 700 mcg RAE (women 19+). No body store modeled yet (SIMPLIFICATIONS S7)."
+    },
+    {
+      "id": "folate",
+      "display_name": "Folate",
+      "unit": "mcg DFE",
+      "daily_target": 400.0,
+      "sources": [
+        "ods_folate"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 400 mcg DFE (men and women 19+)."
+    },
+    {
+      "id": "iron",
+      "display_name": "Iron",
+      "unit": "mg",
+      "daily_target": 18.0,
+      "sources": [
+        "ods_iron"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 18 mg (women 19-50); 8 mg for men. The higher value is used (SIMPLIFICATIONS S1). Absorption differences between plant and animal iron are not modeled (S2)."
+    },
+    {
+      "id": "calcium",
+      "display_name": "Calcium",
+      "unit": "mg",
+      "daily_target": 1000.0,
+      "sources": [
+        "ods_calcium"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 1,000 mg (men and women 19-50)."
     }
   ]
 }

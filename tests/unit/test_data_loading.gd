@@ -15,13 +15,23 @@ func test_default_data_loads_without_errors() -> void:
 
 func test_default_data_has_expected_content() -> void:
 	var db := NutritionDB.load_default()
-	assert_eq(db.nutrients.size(), 3)
+	assert_eq(db.nutrients.size(), 8)
 	assert_eq(db.groups.size(), 6)
-	assert_eq(db.foods.size(), 5)
-	assert_eq(db.sources.size(), 5)
-	assert_eq(db.foods["orange"].group_id, "fruits")
+	assert_eq(db.foods.size(), 14)
+	assert_eq(db.sources.size(), 14)
+	for f: FoodDef in db.foods.values():
+		assert_gt(f.fdc_id, 0, f.id)
+		assert_eq(f.per_100g.size(), 8, "%s lists all 8 nutrients" % f.id)
 	assert_true(db.conditions.has("scurvy"))
 	assert_eq(db.conditions["scurvy"].nutrient_id, "vitamin_c")
+
+
+func test_targets_match_spec() -> void:
+	var db := NutritionDB.load_default()
+	var expected := {"energy": 2400.0, "protein": 56.0, "fiber": 38.0, "vitamin_c": 90.0,
+		"vitamin_a": 900.0, "folate": 400.0, "iron": 18.0, "calcium": 1000.0}
+	for id: String in expected:
+		assert_almost_eq(db.nutrients[id].daily_target, float(expected[id]), 0.001, id)
 
 
 func test_orange_vitamin_c_matches_usda_value() -> void:
