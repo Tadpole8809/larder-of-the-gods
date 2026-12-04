@@ -1,15 +1,20 @@
 class_name Simulation
 extends RefCounted
-## Fixed-step simulation driver. One step() = one simulated day.
-## Holds villagers and each villager's daily menu (list of food ids eaten per day).
-## v1 uses no randomness; `rng` is seeded now so future random features stay reproducible.
+## Fixed-step simulation driver. One step() = one simulated day:
+##   1. the larder produces today's stock,
+##   2. villagers eat from it (EatingRule),
+##   3. each villager ends the day (history, store loss, conditions),
+##   4. every 7th day, a TribeReport is added to `reports`.
+## Stock is local to step(), so leftovers are discarded (SIMPLIFICATIONS S11).
+## All randomness goes through `rng`, seeded at construction.
 
 var db: NutritionDB
 var day: int = 0
 var rng := RandomNumberGenerator.new()
+var larder := Larder.new()
 var villagers: Array[Villager] = []
-## Villager -> food ids eaten each day. Keyed by villager instance.
-var _menus: Dictionary = {}
+## One TribeReport per completed week, oldest first.
+var reports: Array[TribeReport] = []
 
 
 func _init(database: NutritionDB, seed_value: int = 0) -> void:
@@ -17,36 +22,23 @@ func _init(database: NutritionDB, seed_value: int = 0) -> void:
 	rng.seed = seed_value
 
 
-func add_villager(villager_name: String, menu: Array[String] = []) -> Villager:
+func add_villager(villager_name: String) -> Villager:
 	var v := Villager.new(db, villager_name)
 	villagers.append(v)
-	_menus[v] = menu.duplicate()
 	return v
 
 
-func set_menu(villager: Villager, menu: Array[String]) -> void:
-	_menus[villager] = menu.duplicate()
-
-
-func get_menu(villager: Villager) -> Array[String]:
-	var menu: Array[String] = []
-	menu.assign(_menus.get(villager, []))
-	return menu
-
-
-## Advance one day. Returns events as "Name: condition_id:onset" strings.
+## Advance one day. Returns condition events as "Name: condition_id:onset" strings.
 func step() -> Array[String]:
 	day += 1
+	var stock := larder.produce_day()
+	EatingRule.feed(villagers, stock, db, rng)
 	var events: Array[String] = []
 	for v: Villager in villagers:
-		for food_id: String in get_menu(v):
-			var food := db.get_food(food_id)
-			if food == null:
-				push_error("Unknown food id '%s' on %s's menu" % [food_id, v.villager_name])
-				continue
-			v.eat(food)
 		for e: String in v.end_day():
 			events.append("%s: %s" % [v.villager_name, e])
+	if day % IntakeHistory.WINDOW_DAYS == 0:
+		reports.append(TribeReport.build(day / IntakeHistory.WINDOW_DAYS, villagers, larder.food_ids(), db))
 	return events
 
 

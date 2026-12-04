@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "oat_field",
+      "display_name": "Oat field",
+      "food_id": "oats",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "rice_paddy",
+      "display_name": "Rice paddy",
+      "food_id": "white_rice",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "lentil_plot",
+      "display_name": "Lentil plot",
+      "food_id": "lentils",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "chickpea_plot",
+      "display_name": "Chickpea plot",
+      "food_id": "chickpeas",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "almond_grove",
+      "display_name": "Almond grove",
+      "food_id": "almonds",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "sunflower_patch",
+      "display_name": "Sunflower patch",
+      "food_id": "sunflower_seeds",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "carrot_bed",
+      "display_name": "Carrot bed",
+      "food_id": "carrot",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "spinach_bed",
+      "display_name": "Spinach bed",
+      "food_id": "spinach",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "potato_field",
+      "display_name": "Potato field",
+      "food_id": "potato",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "orange_grove",
+      "display_name": "Orange grove",
+      "food_id": "orange",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "banana_grove",
+      "display_name": "Banana grove",
+      "food_id": "banana",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "henhouse",
+      "display_name": "Henhouse",
+      "food_id": "eggs",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "dairy_herd",
+      "display_name": "Dairy herd",
+      "food_id": "milk",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "fishing_spot",
+      "display_name": "Fishing spot",
+      "food_id": "salmon",
+      "portions_per_day": 25,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    }
+  ]
+}

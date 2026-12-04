@@ -2,40 +2,106 @@
   "schema_version": 1,
   "nutrients": [
     {
+      "id": "energy",
+      "display_name": "Energy",
+      "unit": "kcal",
+      "daily_target": 2400.0,
+      "exclude_from_source_rule": true,
+      "sources": [],
+      "todo_verify": [
+        "daily_target"
+      ],
+      "notes": "Game choice: one reference adult (SIMPLIFICATIONS S9). Energy is fuel for work and daily life; never framed around body weight."
+    },
+    {
+      "id": "protein",
+      "display_name": "Protein",
+      "unit": "g",
+      "daily_target": 56.0,
+      "sources": [
+        "nasem_dri"
+      ],
+      "todo_verify": [
+        "daily_target"
+      ],
+      "notes": "RDA 56 g (men 19+) / 46 g (women 19+), from 0.8 g/kg. Not confirmed against a primary table this session."
+    },
+    {
+      "id": "fiber",
+      "display_name": "Fiber",
+      "unit": "g",
+      "daily_target": 38.0,
+      "sources": [
+        "nasem_dri"
+      ],
+      "todo_verify": [
+        "daily_target"
+      ],
+      "notes": "AI 38 g (men 19-50) / 25 g (women 19-50), 14 g per 1,000 kcal. Not confirmed against a primary table this session."
+    },
+    {
       "id": "vitamin_c",
       "display_name": "Vitamin C",
       "unit": "mg",
-      "reference_daily_intake": 90.0,
-      "store_max": 2000.0,
-      "store_initial": 1500.0,
-      "daily_loss_fraction": 0.03,
-      "sources": ["ods_vitamin_c", "baker_1971"],
-      "todo_verify": ["store_initial", "daily_loss_fraction"],
+      "daily_target": 90.0,
+      "store": {
+        "max": 2000.0,
+        "initial": 1500.0,
+        "daily_loss_fraction": 0.03
+      },
+      "sources": [
+        "ods_vitamin_c",
+        "baker_1971"
+      ],
+      "todo_verify": [
+        "store_initial",
+        "daily_loss_fraction"
+      ],
       "notes": "RDA 90 mg (men 19+) / 75 mg (women 19+). store_max: ODS gives total body content up to about 2 g."
-    },
-    {
-      "id": "thiamin",
-      "display_name": "Thiamin (vitamin B1)",
-      "unit": "mg",
-      "reference_daily_intake": 1.2,
-      "store_max": 30.0,
-      "store_initial": 30.0,
-      "daily_loss_fraction": 0.05,
-      "sources": ["ods_thiamin"],
-      "todo_verify": ["daily_loss_fraction"],
-      "notes": "RDA 1.2 mg (men 19+) / 1.1 mg (women 19+). ODS: adult body holds about 25-30 mg and thiamin has a short half-life. 0.05/day assumes a half-life of roughly 14 days; ODS does not state a number."
     },
     {
       "id": "vitamin_a",
       "display_name": "Vitamin A",
       "unit": "mcg RAE",
-      "reference_daily_intake": 900.0,
-      "store_max": 300000.0,
-      "store_initial": 150000.0,
-      "daily_loss_fraction": 0.005,
-      "sources": ["ods_vitamin_a"],
-      "todo_verify": ["store_max", "store_initial", "daily_loss_fraction"],
-      "notes": "RDA 900 mcg RAE (men 19+) / 700 mcg RAE (women 19+). ODS: most vitamin A is stored in the liver. Store sizes and loss rate are placeholders; no vitamin A disease exists yet."
+      "daily_target": 900.0,
+      "sources": [
+        "ods_vitamin_a"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 900 mcg RAE (men 19+) / 700 mcg RAE (women 19+). No body store modeled yet (SIMPLIFICATIONS S7)."
+    },
+    {
+      "id": "folate",
+      "display_name": "Folate",
+      "unit": "mcg DFE",
+      "daily_target": 400.0,
+      "sources": [
+        "ods_folate"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 400 mcg DFE (men and women 19+)."
+    },
+    {
+      "id": "iron",
+      "display_name": "Iron",
+      "unit": "mg",
+      "daily_target": 18.0,
+      "sources": [
+        "ods_iron"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 18 mg (women 19-50); 8 mg for men. The higher value is used (SIMPLIFICATIONS S1). Absorption differences between plant and animal iron are not modeled (S2)."
+    },
+    {
+      "id": "calcium",
+      "display_name": "Calcium",
+      "unit": "mg",
+      "daily_target": 1000.0,
+      "sources": [
+        "ods_calcium"
+      ],
+      "todo_verify": [],
+      "notes": "RDA 1,000 mg (men and women 19-50). Absorption varies by food (e.g. spinach calcium is poorly absorbed due to oxalate); not modeled (SIMPLIFICATIONS S2)."
     }
   ]
 }
