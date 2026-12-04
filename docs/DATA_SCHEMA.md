@@ -57,3 +57,13 @@ Fields common to every entry:
 | `onset_days` | int ≥ 1 | Consecutive days below `threshold` before the condition starts. |
 | `recovery_days` | int ≥ 1 | Consecutive days at or above `threshold` before an active condition clears. |
 | `description` | string | Short, factual player-facing description. |
+
+## `scenarios.json` → `scenarios[]`
+
+Named starting setups used by tests and the text report. Not nutrition data.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id`, `display_name` | string | Scenario name. |
+| `villagers` | int | Number of villagers. |
+| `source_ids` | string[] | Sources placed in the larder, in slot order (max 6; repeats allowed). |

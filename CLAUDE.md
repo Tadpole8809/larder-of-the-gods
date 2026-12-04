@@ -1,6 +1,6 @@
 # CLAUDE.md: context for future sessions
 
-**Larder of the Gods** is a nutrition-education god-game (Populous / Black & White style) in Godot 4 + GDScript. Players guide a tribe and learn which foods supply which nutrients and what happens without them. It's a **public GitHub portfolio piece** (`Tadpole8809/larder-of-the-gods`), so code quality, tests, docs and a working demo matter as much as the game.
+**Larder of the Gods** is a nutrition-education god-game (Populous / Black & White style) in Godot 4 + GDScript. **Focus: teach balanced nutrition through food-group variety; deficiencies are consequences.** The player shapes the tribe's larder (which food sources it has); villagers eat from it, and feedback says what's short and which food groups supply it. Approved design: `docs/superpowers/specs/2026-12-04-balanced-nutrition-design.md`. It's a **public GitHub portfolio piece** (`Tadpole8809/larder-of-the-gods`), so code quality, tests, docs and a working demo matter as much as the game.
 
 ## About Tad
 - 20 years in food service (chef, manager, caterer). Studying Applied Nutrition and Health, aiming for food science / R&D. Strong on nutrition, a capable beginner at game dev.
@@ -21,6 +21,8 @@
 - **Never guess a value.** If unsure, add the field name to that entry's `todo_verify` array and list it in the session summary.
 - Every gameplay simplification gets a numbered entry in `docs/SIMPLIFICATIONS.md` with a status, for Tad to decide.
 - Never teach something false. No diet-culture framing, no "good" or "bad" foods, no weight-focused language. Disease scope for v1: deficiency diseases only.
+- Player text only ever says "not enough X" and suggests *adding* variety; never "too much", never removing a food. A test enforces banned words in report text.
+- Food groups are our own six (grains, legumes, nuts and seeds, vegetables, fruits, animal foods), not a specific guideline edition. Targets come from the DRIs.
 - Player-facing text keeps the "game, not medical advice" disclaimer.
 
 ## Repo standards
@@ -33,7 +35,7 @@
 ```sh
 godot --headless --import                       # once, or after adding class_name scripts
 godot --headless -s addons/gut/gut_cmdln.gd     # tests
-godot --headless -s res://tools/sim_report.gd   # 100-day vitamin C report
+godot --headless -s res://tools/sim_report.gd   # scenario report: weekly tribe reports + bands
 ```
 On Tad's machine, `godot` is `C:\Tools\Godot\godot.cmd`, which wraps the 4.7.2 console executable. From Git Bash, call `/c/Tools/Godot/Godot_v4.7.2-stable_win64_console.exe` directly.
 

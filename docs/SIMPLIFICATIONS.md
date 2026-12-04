@@ -4,7 +4,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 
 ### S1. One "adult" villager, RDA = higher of the men's and women's values
 **Real:** requirements differ by sex, age, pregnancy, lactation and smoking (smokers need +35 mg/day vitamin C).
-**Game:** every villager uses one adult reference value (vitamin C 90 mg, thiamin 1.2 mg, vitamin A 900 mcg RAE). This is display-only for now; nothing in the rules uses it yet.
+**Game:** every villager uses one adult reference target per nutrient: the higher of the men's and women's adult values (for example iron 18 mg, the women's 19–50 RDA; vitamin C 90 mg, the men's RDA). These targets drive the nutrient bands.
 **Status:** Proposed.
 
 ### S2. 100% absorption
@@ -26,13 +26,43 @@ Each entry describes a deliberate difference between the simulation and real phy
 **Real (ODS):** signs can appear within about 1 month at under ~10 mg/day.
 **Game:** a villager starting from a full store (1,500 mg) on a near-zero vitamin C menu gets scurvy on **day 64**.
 **Options:** (a) keep it: the starting store is generous and real onset varies; (b) raise `daily_loss_fraction` to about 0.05; (c) start villagers at a lower store (about 800 mg).
-**Status:** Proposed. **Decision needed.**
+**Status:** Deferred to the seasons slice, where storage and scarcity make the timing matter.
 
-### S6. Fixed 100 g portions
-**Real:** a medium orange is ~130 g and a serving of rice ~160 g cooked.
-**Game:** every food portion is 100 g, so per-portion values equal USDA per-100 g values and are easy to check.
+### S6. Realistic household portions (replaces "fixed 100 g portions")
+**Real:** people eat varied amounts.
+**Game:** one portion is the household measure USDA lists for each food (1 cup cooked oatmeal, rice, lentils or chickpeas; 1 oz almonds or sunflower seeds; 1 medium potato, carrot or banana; 1 orange; 1 large egg; 1 cup milk; 3 oz salmon). Values are taken as listed, not halved or adjusted.
 **Status:** Proposed.
 
-### S7. Thiamin and vitamin A have stores but no disease yet
-**Game:** they deplete and refill, but nothing happens when they run low. Their store sizes and loss rates are placeholders (TODO-VERIFY) until beriberi or night blindness is added.
+### S7. Only vitamin C has a body store
+**Real:** vitamin A (liver) and iron (ferritin) are stored for months; protein, fiber and folate are not stored in a way that buffers intake for long.
+**Game:** vitamin C keeps a body store because scurvy uses it. Every nutrient, vitamin C included, is also judged on its 7-day average intake. Stores for vitamin A and iron come with their deficiency conditions.
+**Status:** Proposed.
+
+### S8. Our own six food groups
+**Real:** guidelines group foods differently (MyPlate puts beans in both vegetables and protein foods, and nuts and seeds in protein foods; the 2025–2030 Dietary Guidelines use three tiers).
+**Game:** six groups: grains, legumes, nuts and seeds, vegetables, fruits and animal foods (meat, fish, eggs and dairy). Potato counts as a vegetable; legumes are their own group.
+**Status:** Proposed.
+
+### S9. One 2,400 kcal energy target
+**Real:** energy needs depend on age, size, sex and activity.
+**Game:** every villager needs 2,400 kcal a day. Energy is presented as fuel for work and daily life, never in relation to body weight.
+**Status:** Proposed.
+
+### S10. Band cut-offs
+**Real:** RDAs cover the needs of about 97.5% of healthy people, so falling a bit short is not the same as being deficient.
+**Game:** a 7-day average of 100% of target or more is **Enough**, 70–99% is **Getting by**, below 70% is **Low**. The 70% line is a game choice.
+**Status:** Proposed.
+
+### S11. No storage or spoilage
+**Real:** food is stored, preserved and spoils.
+**Game:** each source's portions are available for one day only; leftovers are discarded. Storage comes with seasons.
+**Status:** Proposed.
+
+### S12. Labeling percentages applied to game portions
+**Real:** 21 CFR 101.54 defines "good source" (10–19%) and "excellent source" (20% or more) against the Daily Value per reference amount customarily consumed.
+**Game:** the same percentages are applied per game portion against our targets. This decides which foods and groups the weekly report names as suppliers. Energy is excluded.
+**Status:** Proposed.
+
+### S13. Source yields are game tuning
+**Game:** every source produces 25 portions a day. This is a tuning number, not a real farm yield, chosen so that a six-slot larder can feed five villagers. It is enough for the success-criteria scenarios without adjustment.
 **Status:** Proposed.
