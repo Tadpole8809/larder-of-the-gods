@@ -22,10 +22,10 @@ func _init() -> void:
 		quit(1)
 		return
 
-	var sim := Simulation.new(db, 12345)
 	var staples: Array[String] = ["white_rice", "white_rice", "lentils"]
 	var rescue: Array[String] = ["white_rice", "lentils", "orange", "potato"]
-	var v := sim.add_villager("Ana", staples)
+	var menu := staples
+	var v := Villager.new(db, "Ana")
 	var vit_c: NutrientDef = db.nutrients["vitamin_c"]
 	var scurvy: ConditionDef = db.conditions["scurvy"]
 
@@ -40,9 +40,11 @@ func _init() -> void:
 
 	for d: int in range(1, DAYS + 1):
 		if d == RESCUE_DAY:
-			sim.set_menu(v, rescue)
+			menu = rescue
 			print("     >>> day %d: oranges and potatoes added to the menu" % d)
-		var events := sim.step()
+		for food_id: String in menu:
+			v.eat(db.get_food(food_id))
+		var events := v.end_day()
 		for e: String in events:
 			print("     >>> day %d: %s" % [d, e])
 		if d % PRINT_EVERY == 0 or d == 1 or not events.is_empty():

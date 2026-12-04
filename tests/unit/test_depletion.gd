@@ -35,7 +35,7 @@ func test_store_never_goes_negative() -> void:
 
 
 func test_simulation_step_advances_day_and_depletes() -> void:
-	var sim := Simulation.new(db)
+	var sim := Simulation.new(db)  # empty larder: nobody eats
 	var v := sim.add_villager("Ana")
 	sim.run_days(3)
 	assert_eq(sim.day, 3)

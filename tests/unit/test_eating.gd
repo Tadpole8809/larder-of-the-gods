@@ -34,11 +34,12 @@ func test_food_only_affects_its_nutrients() -> void:
 	assert_false(v.stores.has("protein"), "protein is tracked by intake, not a store")
 
 
-func test_daily_menu_offsets_loss() -> void:
+func test_daily_intake_offsets_loss() -> void:
 	# Steady state for first-order loss: store = (store + intake) * (1 - k).
 	# With intake 100/day and k 0.1, the fixed point is 900.
-	var sim := Simulation.new(db)
-	var menu: Array[String] = ["fruit", "fruit"]
-	var v := sim.add_villager("Ana", menu)
-	sim.run_days(200)
+	var v := Villager.new(db)
+	for d: int in 200:
+		v.eat(db.get_food("fruit"))
+		v.eat(db.get_food("fruit"))
+		v.end_day()
 	assert_almost_eq(v.get_store("vitamin_c"), 900.0, 0.01)
