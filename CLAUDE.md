@@ -1,6 +1,6 @@
 # CLAUDE.md: context for future sessions
 
-**Larder of the Gods** is a nutrition-education god-game (Populous / Black & White style) in Godot 4 + GDScript. **Focus: teach balanced nutrition through food-group variety; deficiencies are consequences.** The player shapes the tribe's larder (which food sources it has); villagers eat from it, and feedback says what's short and which food groups supply it. Approved design: `docs/superpowers/specs/2026-12-04-balanced-nutrition-design.md`. It's a **public GitHub portfolio piece** (`Tadpole8809/larder-of-the-gods`), so code quality, tests, docs and a working demo matter as much as the game.
+**Larder of the Gods** is a nutrition-education god-game (Populous / Black & White style) in Godot 4 + GDScript. **Focus: teach balanced nutrition through food-group variety; deficiencies are consequences.** The player shapes the tribe's larder (which food sources it has); villagers eat from it, and feedback says what's short and which food groups supply it. Approved design: `docs/superpowers/specs/2026-12-04-balanced-nutrition-design.md`. Progression: `docs/ROADMAP.md` (difficulty comes from lifting simplifications one layer at a time; next is the flat-screen prototype). It's a **public GitHub portfolio piece** (`Tadpole8809/larder-of-the-gods`), so code quality, tests, docs and a working demo matter as much as the game.
 
 ## About Tad
 - 20 years in food service (chef, manager, caterer). Studying Applied Nutrition and Health, aiming for food science / R&D. Strong on nutrition, a capable beginner at game dev.

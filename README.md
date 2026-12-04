@@ -69,6 +69,10 @@ The test command exits with code 0 when all tests pass and 1 otherwise. CI runs 
 - **Every week** a tribe report names what's short and which food groups supply it, judged against what's actually in the larder. A food counts as a supplier when one portion gives at least 10% of the daily target (the US food-labeling "good source" rule).
 - **Scurvy** is still modeled from a vitamin C body store, as the long-term consequence of a gap.
 
+## Roadmap
+
+The game gets harder by lifting its own simplifications one layer at a time: seasons and storage, then how foods pair for absorption, then body stores, then villagers at different life stages. See [docs/ROADMAP.md](docs/ROADMAP.md).
+
 ## What I learned
 
 _Stub: to be written as the project grows._

@@ -1,11 +1,11 @@
 # Gameplay simplifications
 
-Each entry describes a deliberate difference between the simulation and real physiology. Status is one of **Proposed**, **Accepted** or **Rejected** (Tad decides).
+Each entry describes a deliberate difference between the simulation and real physiology. Status is one of **Proposed**, **Accepted** or **Rejected** (Tad decides), or **Planned** when a layer of the [roadmap](ROADMAP.md) turns it into a game mechanic. A Planned entry stays as described until that layer.
 
 ### S1. One "adult" villager, RDA = higher of the men's and women's values
 **Real:** requirements differ by sex, age, pregnancy, lactation and smoking (smokers need +35 mg/day vitamin C).
 **Game:** every villager uses one adult reference target per nutrient: the higher of the men's and women's adult values (for example iron 18 mg, the women's 19–50 RDA; vitamin C 90 mg, the men's RDA). These targets drive the nutrient bands.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 4 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S2. 100% absorption
 **Real:** how much of a nutrient the body absorbs depends on the food and the meal:
@@ -16,7 +16,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 
 **Game:** every amount on the plate counts in full toward intake (and toward the vitamin C store, up to `store_max`).
 **Decided (Tad, 2026-12-04):** keep spinach as the plant calcium example for now, with this caveat. Adding a vegetable whose calcium is better absorbed (for example kale or bok choy) can be revisited later.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 2 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S3. First-order depletion with a hard cap
 **Real:** turnover rate varies with body pool size; at high intake, excess is excreted in urine.
@@ -32,7 +32,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 **Real (ODS):** signs can appear within about 1 month at under ~10 mg/day.
 **Game:** a villager starting from a full store (1,500 mg) on a near-zero vitamin C menu gets scurvy on **day 64**.
 **Options:** (a) keep it: the starting store is generous and real onset varies; (b) raise `daily_loss_fraction` to about 0.05; (c) start villagers at a lower store (about 800 mg).
-**Status:** Deferred to the seasons slice, where storage and scarcity make the timing matter.
+**Status:** Planned: kept as is until layer 1 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S6. Realistic household portions (replaces "fixed 100 g portions")
 **Real:** people eat varied amounts.
@@ -42,7 +42,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 ### S7. Only vitamin C has a body store
 **Real:** vitamin A (liver), iron (ferritin) and folate (about 15–30 mg, roughly half in the liver) are stored and buffer intake for weeks to months. Fiber is not stored. Protein is not stored as a reserve the way vitamins are.
 **Game:** vitamin C keeps a body store because scurvy uses it. Every nutrient, vitamin C included, is also judged on its 7-day average intake. Stores for vitamin A, iron and folate are not modeled yet; they come with their deficiency conditions.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 3 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S8. Our own six food groups
 **Real:** guidelines group foods differently (MyPlate puts beans in both vegetables and protein foods, and nuts and seeds in protein foods; the 2025–2030 Dietary Guidelines use three tiers).
@@ -52,7 +52,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 ### S9. One 2,400 kcal energy target
 **Real:** energy needs depend on age, size, sex and activity.
 **Game:** every villager needs 2,400 kcal a day. Energy is presented as fuel for work and daily life, never in relation to body weight.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 4 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S10. Band cut-offs
 **Real:** RDAs cover the needs of about 97.5% of healthy people, so falling a bit short is not the same as being deficient.
@@ -62,7 +62,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 ### S11. No storage or spoilage
 **Real:** food is stored, preserved and spoils.
 **Game:** each source's portions are available for one day only; leftovers are discarded. Storage comes with seasons.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 1 of the [roadmap](ROADMAP.md) lifts it.
 
 ### S12. Labeling percentages applied to game portions
 **Real:** 21 CFR 101.54 defines "good source" (10–19%) and "excellent source" (20% or more) against the Daily Value per reference amount customarily consumed.
@@ -71,4 +71,4 @@ Each entry describes a deliberate difference between the simulation and real phy
 
 ### S13. Source yields are game tuning
 **Game:** every source produces 25 portions a day. This is a tuning number, not a real farm yield, chosen so that a six-slot larder can feed five villagers. It is enough for the success-criteria scenarios without adjustment.
-**Status:** Proposed.
+**Status:** Planned: kept as is until layer 1 of the [roadmap](ROADMAP.md) lifts it.
