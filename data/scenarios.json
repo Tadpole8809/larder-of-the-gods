@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "grains_only",
+      "display_name": "Grains only",
+      "villagers": 5,
+      "source_ids": ["oat_field", "oat_field", "oat_field", "rice_paddy", "rice_paddy", "rice_paddy"],
+      "notes": "Plenty of food, one group. Shows that a full larder can still leave nutrients short."
+    },
+    {
+      "id": "varied",
+      "display_name": "One source per group",
+      "villagers": 5,
+      "source_ids": ["oat_field", "lentil_plot", "almond_grove", "spinach_bed", "orange_grove", "dairy_herd"],
+      "notes": "One food from each of the six groups."
+    }
+  ]
+}

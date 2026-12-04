@@ -131,8 +131,29 @@ func test_text_matches_templates() -> void:
 	var text := ReportText.format(TribeReport.build(2, vs, ["grain"] as Array[String], db), db)
 	assert_string_contains(text, "Week 2")
 	assert_string_contains(text, "Vitamin_c: low for 1 of 1.")
-	assert_string_contains(text, "Fruit supply vitamin_c (for example big_fruit and fruit). Your larder has none of them.")
+	assert_string_contains(text, "Fruit supplies vitamin_c (for example big_fruit and fruit). Your larder has none of them.")
 	assert_string_contains(text, "Everyone is getting enough energy.")
+
+
+func test_single_food_takes_singular_verb() -> void:
+	var vs: Array[Villager] = [_villager_eating(db, ["fruit"] as Array[String])]
+	var text := ReportText.format(TribeReport.build(1, vs, ["fruit"] as Array[String], db), db)
+	assert_string_contains(text, "Fruit supplies vitamin_c. More portions would help.")
+
+
+func test_wrong_food_single_suggestion_is_singular() -> void:
+	var r := TribeReport.new()
+	r.week = 1
+	r.villager_count = 1
+	var f := TribeReport.Finding.new()
+	f.nutrient_id = "vitamin_c"
+	f.kind = TribeReport.Kind.WRONG_FOOD_IN_GROUP
+	f.low = 1
+	f.larder_food_ids = ["big_fruit"] as Array[String]
+	f.suggested_food_ids = ["fruit"] as Array[String]
+	f.suggested_group_ids = ["fruit_group"] as Array[String]
+	r.findings.append(f)
+	assert_string_contains(ReportText.format(r, db), "Your fruit (big_fruit) don't supply much vitamin_c. Fruit does.")
 
 
 func test_text_never_moralizes() -> void:

@@ -34,18 +34,21 @@ static func _advice_line(nutrient: NutrientDef, f: TribeReport.Finding, db: Nutr
 		TribeReport.Kind.NOT_ENOUGH_FOOD:
 			return "The larder doesn't produce enough food for everyone. More food sources would help."
 		TribeReport.Kind.NEED_MORE:
-			return "%s supply %s. More portions would help." % [
-				_upper_first(_join(_food_names(f.larder_food_ids, db))), nutrient_name]
+			return "%s %s %s. More portions would help." % [
+				_upper_first(_join(_food_names(f.larder_food_ids, db))),
+				_supply(f.larder_food_ids.size()), nutrient_name]
 		TribeReport.Kind.WRONG_FOOD_IN_GROUP:
-			return "Your %s (%s) don't supply much %s. %s do." % [
+			return "Your %s (%s) don't supply much %s. %s %s." % [
 				_lower_first(_join(_group_names(f.suggested_group_ids, db))),
 				_join(_food_names(f.larder_food_ids, db)), nutrient_name,
-				_upper_first(_join(_food_names(f.suggested_food_ids, db)))]
+				_upper_first(_join(_food_names(f.suggested_food_ids, db))),
+				"does" if f.suggested_food_ids.size() == 1 else "do"]
 	# NONE_IN_LARDER
 	if f.suggested_group_ids.is_empty():
 		return "No food in the larder supplies %s." % nutrient_name
-	return "%s supply %s (for example %s). Your larder has none of them." % [
-		_upper_first(_join(_group_names(f.suggested_group_ids, db))), nutrient_name,
+	return "%s %s %s (for example %s). Your larder has none of them." % [
+		_upper_first(_join(_group_names(f.suggested_group_ids, db))),
+		_supply(f.suggested_group_ids.size()), nutrient_name,
 		_join(_food_names(f.suggested_food_ids, db))]
 
 
@@ -59,8 +62,13 @@ static func _food_names(ids: Array[String], db: NutritionDB) -> Array[String]:
 static func _group_names(ids: Array[String], db: NutritionDB) -> Array[String]:
 	var out: Array[String] = []
 	for id: String in ids:
-		out.append(db.groups[id].display_name)
+		out.append(_lower_first(db.groups[id].display_name))
 	return out
+
+
+## Verb agreement: "Oatmeal supplies", "Fruits and vegetables supply".
+static func _supply(count: int) -> String:
+	return "supplies" if count == 1 else "supply"
 
 
 ## "a", "a and b", "a, b and c".
