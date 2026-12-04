@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+
+      - name: Download Godot (official release, checksum verified)
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSLO "$base/$file"
+          curl -sSL "$base/SHA512-SUMS.txt" | grep " $file\$" | sha512sum -c -
+          unzip -q "$file" && rm "$file"
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot && chmod +x godot
+
+      - name: Import project (builds class cache)
+        run: ~/godot/godot --headless --import
+
+      - name: Run tests (GUT)
+        run: ~/godot/godot --headless -s addons/gut/gut_cmdln.gd
+
+      - name: Run 100-day sim report (smoke test)
+        run: ~/godot/godot --headless -s res://tools/sim_report.gd
