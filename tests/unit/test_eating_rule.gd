@@ -46,6 +46,19 @@ func test_spreads_across_groups() -> void:
 		{"grain_group": 1, "legume_group": 1, "fruit_group": 1} as Dictionary[String, int])
 
 
+func test_alternates_foods_within_a_group() -> void:
+	# fruit and big_fruit share fruit_group: within a group the villager takes
+	# the food they've eaten least of today, not a random one.
+	for seed_value: int in range(1, 11):
+		rng.seed = seed_value
+		var vs := _villagers(1)
+		var stock: Dictionary[String, int] = {"fruit": 30, "big_fruit": 30}
+		EatingRule.feed(vs, stock, db, rng)
+		var fruit_eaten := 30 - stock["fruit"]
+		var big_eaten := 30 - stock["big_fruit"]
+		assert_lte(absi(fruit_eaten - big_eaten), 1, "seed %d: %d vs %d" % [seed_value, fruit_eaten, big_eaten])
+
+
 func test_shortage_shares_round_robin() -> void:
 	var vs := _villagers(3)
 	var stock: Dictionary[String, int] = {"grain": 3}

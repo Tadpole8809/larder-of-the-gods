@@ -18,6 +18,7 @@ var conditions: Dictionary[String, ConditionState] = {}
 var history := IntakeHistory.new()
 var _intake_today: Dictionary[String, float] = {}
 var _groups_today: Dictionary[String, int] = {}
+var _foods_today: Dictionary[String, int] = {}
 
 
 func _init(db: NutritionDB, name_: String = "Villager") -> void:
@@ -37,6 +38,7 @@ func get_store(nutrient_id: String) -> float:
 ## Eat one portion of `food`. Assumes 100% absorption (see SIMPLIFICATIONS.md).
 func eat(food: FoodDef) -> void:
 	_groups_today[food.group_id] = _groups_today.get(food.group_id, 0) + 1
+	_foods_today[food.id] = _foods_today.get(food.id, 0) + 1
 	for nutrient_id: String in food.per_100g:
 		_intake_today[nutrient_id] = _intake_today.get(nutrient_id, 0.0) + food.amount_per_portion(nutrient_id)
 		var n: NutrientDef = _db.nutrients.get(nutrient_id)
@@ -51,6 +53,7 @@ func end_day() -> Array[String]:
 	history.add_day(_intake_today)
 	_intake_today = {}
 	_groups_today = {}
+	_foods_today = {}
 	for n: NutrientDef in _db.nutrients.values():
 		if n.has_store:
 			stores[n.id] = get_store(n.id) * (1.0 - n.daily_loss_fraction)
@@ -79,6 +82,11 @@ func active_condition_ids() -> Array[String]:
 
 func energy_today() -> float:
 	return _intake_today.get("energy", 0.0)
+
+
+## food id -> portions eaten so far today.
+func foods_eaten_today() -> Dictionary[String, int]:
+	return _foods_today.duplicate()
 
 
 ## group id -> portions eaten so far today.
