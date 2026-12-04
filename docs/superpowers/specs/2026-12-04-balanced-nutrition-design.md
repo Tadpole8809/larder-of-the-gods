@@ -1,6 +1,6 @@
 # Design: Balanced nutrition as the core of Larder of the Gods
 
-Date: 2026-12-04 · Status: draft for Tad's approval
+Date: 2026-12-04 · Status: approved by Tad 2026-12-04
 
 ## Intent
 
