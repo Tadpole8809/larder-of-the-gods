@@ -8,8 +8,14 @@ Each entry describes a deliberate difference between the simulation and real phy
 **Status:** Proposed.
 
 ### S2. 100% absorption
-**Real:** vitamin C absorption is high at moderate intakes and drops at high doses, and carotenoids are converted to vitamin A at variable rates (already partly reflected by using RAE units).
-**Game:** every mg on the plate goes into the store, up to `store_max`.
+**Real:** how much of a nutrient the body absorbs depends on the food and the meal:
+- vitamin C absorption is high at moderate intakes and drops at high doses;
+- carotenoids are converted to vitamin A at variable rates (partly reflected by using RAE units);
+- iron from plant foods (non-heme) is absorbed less well than iron from meat and fish (heme), and vitamin C eaten at the same meal improves it;
+- calcium from spinach is poorly absorbed because spinach is high in oxalate. Spinach still counts as a calcium supplier in the game's labeling-based source rule (S12), and the weekly report can name it as an example.
+
+**Game:** every amount on the plate counts in full toward intake (and toward the vitamin C store, up to `store_max`).
+**Open question for Tad:** keep spinach as the calcium example with this caveat, or add a vegetable whose calcium is better absorbed (for example kale or bok choy)?
 **Status:** Proposed.
 
 ### S3. First-order depletion with a hard cap
@@ -34,8 +40,8 @@ Each entry describes a deliberate difference between the simulation and real phy
 **Status:** Proposed.
 
 ### S7. Only vitamin C has a body store
-**Real:** vitamin A (liver) and iron (ferritin) are stored for months; protein, fiber and folate are not stored in a way that buffers intake for long.
-**Game:** vitamin C keeps a body store because scurvy uses it. Every nutrient, vitamin C included, is also judged on its 7-day average intake. Stores for vitamin A and iron come with their deficiency conditions.
+**Real:** vitamin A (liver), iron (ferritin) and folate (about 15–30 mg, roughly half in the liver) are stored and buffer intake for weeks to months. Fiber is not stored. Protein is not stored as a reserve the way vitamins are.
+**Game:** vitamin C keeps a body store because scurvy uses it. Every nutrient, vitamin C included, is also judged on its 7-day average intake. Stores for vitamin A, iron and folate are not modeled yet; they come with their deficiency conditions.
 **Status:** Proposed.
 
 ### S8. Our own six food groups

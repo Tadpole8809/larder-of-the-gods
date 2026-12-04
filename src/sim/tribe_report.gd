@@ -61,17 +61,26 @@ static func _diagnose(nutrient_id: String, larder_food_ids: Array[String], db: N
 		return f
 	var nutrient: NutrientDef = db.nutrients[nutrient_id]
 
-	# 1. A larder food already supplies it: there just isn't enough of it.
+	var supplying_groups := SourceRule.groups_supplying(db, nutrient_id)
+	var supplying_foods := SourceRule.foods_supplying(db, nutrient_id)
+
+	# 1. A larder food already supplies it, but villagers are still short.
+	# Villagers stop at their energy target, so more of the same food often
+	# changes nothing; name the supplying groups the larder doesn't have yet.
 	for food_id: String in larder_food_ids:
 		if SourceRule.is_source(db.get_food(food_id), nutrient):
 			f.larder_food_ids.append(food_id)
 	if not f.larder_food_ids.is_empty():
 		f.kind = Kind.NEED_MORE
+		var larder_groups: Array[String] = []
+		for food_id: String in larder_food_ids:
+			larder_groups.append(db.get_food(food_id).group_id)
+		for group_id: String in supplying_groups:
+			if not larder_groups.has(group_id):
+				f.suggested_group_ids.append(group_id)
 		return f
 
 	# 2. The larder has a group that supplies it, but not the right food from it.
-	var supplying_groups := SourceRule.groups_supplying(db, nutrient_id)
-	var supplying_foods := SourceRule.foods_supplying(db, nutrient_id)
 	for food_id: String in larder_food_ids:
 		var group_id := db.get_food(food_id).group_id
 		if supplying_groups.has(group_id):

@@ -18,12 +18,20 @@ Built with Godot 4.7 and statically typed GDScript.
 
 _Placeholder: a GIF of the flat-screen prototype will go here._
 
-The current output is a text report. Here is the end of week 4 for a larder of only oats and rice:
+The current output is a text report. This is week 4 for a larder of only oats and rice:
 
 ```
 Week 4
+  Fiber: getting by for 5 of 5.
+    Oatmeal supplies fiber. Legumes and vegetables also supply it; adding them would help.
   Vitamin C: low for 5 of 5.
     Fruits and vegetables supply vitamin C (for example banana, orange, baked potato and spinach). Your larder has none of them.
+  Vitamin A: low for 5 of 5.
+    Animal foods and vegetables supply vitamin A (for example milk, carrot and spinach). Your larder has none of them.
+  Folate: low for 5 of 5.
+    Legumes, nuts and seeds, and vegetables supply folate (for example chickpeas, lentils, sunflower seeds, baked potato and spinach). Your larder has none of them.
+  Iron: getting by for 5 of 5.
+    Oatmeal supplies iron. Legumes and vegetables also supply it; adding them would help.
   Calcium: low for 5 of 5.
     Animal foods and vegetables supply calcium (for example milk and spinach). Your larder has none of them.
   Everyone is getting enough energy and protein.

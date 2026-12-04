@@ -101,7 +101,7 @@
         "ods_calcium"
       ],
       "todo_verify": [],
-      "notes": "RDA 1,000 mg (men and women 19-50)."
+      "notes": "RDA 1,000 mg (men and women 19-50). Absorption varies by food (e.g. spinach calcium is poorly absorbed due to oxalate); not modeled (SIMPLIFICATIONS S2)."
     }
   ]
 }

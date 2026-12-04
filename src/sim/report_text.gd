@@ -34,9 +34,15 @@ static func _advice_line(nutrient: NutrientDef, f: TribeReport.Finding, db: Nutr
 		TribeReport.Kind.NOT_ENOUGH_FOOD:
 			return "The larder doesn't produce enough food for everyone. More food sources would help."
 		TribeReport.Kind.NEED_MORE:
-			return "%s %s %s. More portions would help." % [
+			var have := "%s %s %s." % [
 				_upper_first(_join(_food_names(f.larder_food_ids, db))),
 				_supply(f.larder_food_ids.size()), nutrient_name]
+			if f.suggested_group_ids.is_empty():
+				return have + " More portions would help."
+			return have + " %s also %s it; adding %s would help." % [
+				_upper_first(_join(_group_names(f.suggested_group_ids, db))),
+				_supply(f.suggested_group_ids.size()),
+				"it" if f.suggested_group_ids.size() == 1 else "them"]
 		TribeReport.Kind.WRONG_FOOD_IN_GROUP:
 			return "Your %s (%s) don't supply much %s. %s %s." % [
 				_lower_first(_join(_group_names(f.suggested_group_ids, db))),
@@ -71,11 +77,17 @@ static func _supply(count: int) -> String:
 	return "supplies" if count == 1 else "supply"
 
 
-## "a", "a and b", "a, b and c".
+## "a", "a and b", "a, b and c". Uses an Oxford comma ("a, b and c, and d")
+## when any item itself contains " and ", so "nuts and seeds" stays readable.
 static func _join(items: Array[String]) -> String:
 	if items.size() <= 1:
 		return "".join(items)
-	return ", ".join(items.slice(0, items.size() - 1)) + " and " + items[-1]
+	var last_sep := " and "
+	if items.size() > 2:
+		for item: String in items:
+			if item.contains(" and "):
+				last_sep = ", and "
+	return ", ".join(items.slice(0, items.size() - 1)) + last_sep + items[-1]
 
 
 static func _lower_first(s: String) -> String:

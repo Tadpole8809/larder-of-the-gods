@@ -41,6 +41,6 @@ data/*.json ──► NutritionDB ──► Scenario ──► Simulation ──
 
 - **Fixed daily tick.** Deficiency diseases develop over weeks, so finer ticks add cost without teaching anything. Rendering can interpolate between days later.
 - **First-order depletion (lose a fraction of the store per day).** It matches how vitamin C turnover is described in the literature, and gives a steady state of intake ÷ loss fraction, which is easy to reason about and test.
-- **Rolling intake for every nutrient, stores only where physiology needs them.** Judging a 7-day average teaches "eat a variety over the week" without pretending fiber or folate are stored like vitamin C.
+- **Rolling intake for every nutrient, stores only where physiology needs them.** Judging a 7-day average teaches "eat a variety over the week". Body stores are modeled only where a condition needs them (vitamin C for scurvy); other stores are not modeled yet (SIMPLIFICATIONS S7).
 - **Feedback is computed from data, not hand-written.** Which groups "supply" a nutrient comes from the source rule applied to the food data, so it can't drift from the numbers.
 - **Conditions are data, not code.** A deficiency is "nutrient X below threshold for N days". Adding beriberi later is a JSON entry, not a new class.

@@ -66,4 +66,26 @@ func test_report_copy_reads_naturally() -> void:
 	var sim := _run("grains_only", 12345)
 	var text := ReportText.format(sim.reports[-1], db)
 	assert_string_contains(text, "Fruits and vegetables supply vitamin C")
-	assert_string_contains(text, "Oatmeal supplies fiber. More portions would help.")
+	assert_string_contains(text, "Oatmeal supplies iron. Legumes and vegetables also supply it; adding them would help.")
+	assert_false(text.contains("More portions would help"), "oats are plentiful; more of them changes nothing")
+
+
+func test_group_names_with_and_get_oxford_comma() -> void:
+	var text := ReportText.format(_run("grains_only", 12345).reports[-1], db)
+	assert_string_contains(text, "Legumes, nuts and seeds, and vegetables supply folate")
+
+
+func test_need_more_names_missing_supplying_groups() -> void:
+	var last: TribeReport = _run("grains_only", 12345).reports[-1]
+	for f: TribeReport.Finding in last.findings:
+		if f.nutrient_id == "iron":
+			assert_eq(f.kind, TribeReport.Kind.NEED_MORE)
+			assert_eq(f.suggested_group_ids, ["legumes", "vegetables"] as Array[String])
+
+
+func test_real_report_text_never_moralizes() -> void:
+	for id: String in ["grains_only", "varied"]:
+		for report: TribeReport in _run(id, 12345).reports:
+			var text := ReportText.format(report, db).to_lower()
+			for word: String in ["bad", "junk", "unhealthy", "cheat", "clean", "weight"]:
+				assert_false(text.contains(word), "%s: '%s'" % [id, word])
