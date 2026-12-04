@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "conditions": [
+    {
+      "id": "scurvy",
+      "display_name": "Scurvy",
+      "nutrient_id": "vitamin_c",
+      "threshold": 300.0,
+      "onset_days": 7,
+      "recovery_days": 7,
+      "description": "Caused by too little vitamin C. Signs include fatigue, weak connective tissue and fragile blood vessels.",
+      "sources": ["ods_vitamin_c"],
+      "todo_verify": ["onset_days", "recovery_days"],
+      "notes": "threshold: ODS gives total body vitamin C of about 300 mg 'at near scurvy'. onset_days and recovery_days are gameplay choices, see docs/SIMPLIFICATIONS.md."
+    }
+  ]
+}

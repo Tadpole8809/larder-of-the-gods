@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "nutrients": [
+    {
+      "id": "vitamin_c",
+      "display_name": "Vitamin C",
+      "unit": "mg",
+      "reference_daily_intake": 90.0,
+      "store_max": 2000.0,
+      "store_initial": 1500.0,
+      "daily_loss_fraction": 0.03,
+      "sources": ["ods_vitamin_c", "baker_1971"],
+      "todo_verify": ["store_initial", "daily_loss_fraction"],
+      "notes": "RDA 90 mg (men 19+) / 75 mg (women 19+). store_max: ODS gives total body content up to about 2 g."
+    },
+    {
+      "id": "thiamin",
+      "display_name": "Thiamin (vitamin B1)",
+      "unit": "mg",
+      "reference_daily_intake": 1.2,
+      "store_max": 30.0,
+      "store_initial": 30.0,
+      "daily_loss_fraction": 0.05,
+      "sources": ["ods_thiamin"],
+      "todo_verify": ["daily_loss_fraction"],
+      "notes": "RDA 1.2 mg (men 19+) / 1.1 mg (women 19+). ODS: adult body holds about 25-30 mg and thiamin has a short half-life. 0.05/day assumes a half-life of roughly 14 days; ODS does not state a number."
+    },
+    {
+      "id": "vitamin_a",
+      "display_name": "Vitamin A",
+      "unit": "mcg RAE",
+      "reference_daily_intake": 900.0,
+      "store_max": 300000.0,
+      "store_initial": 150000.0,
+      "daily_loss_fraction": 0.005,
+      "sources": ["ods_vitamin_a"],
+      "todo_verify": ["store_max", "store_initial", "daily_loss_fraction"],
+      "notes": "RDA 900 mcg RAE (men 19+) / 700 mcg RAE (women 19+). ODS: most vitamin A is stored in the liver. Store sizes and loss rate are placeholders; no vitamin A disease exists yet."
+    }
+  ]
+}
