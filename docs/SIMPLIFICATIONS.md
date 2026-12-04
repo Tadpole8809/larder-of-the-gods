@@ -15,7 +15,7 @@ Each entry describes a deliberate difference between the simulation and real phy
 - calcium from spinach is poorly absorbed because spinach is high in oxalate. Spinach still counts as a calcium supplier in the game's labeling-based source rule (S12), and the weekly report can name it as an example.
 
 **Game:** every amount on the plate counts in full toward intake (and toward the vitamin C store, up to `store_max`).
-**Open question for Tad:** keep spinach as the calcium example with this caveat, or add a vegetable whose calcium is better absorbed (for example kale or bok choy)?
+**Decided (Tad, 2026-12-04):** keep spinach as the plant calcium example for now, with this caveat. Adding a vegetable whose calcium is better absorbed (for example kale or bok choy) can be revisited later.
 **Status:** Proposed.
 
 ### S3. First-order depletion with a hard cap
