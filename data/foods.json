@@ -4,51 +4,86 @@
     {
       "id": "orange",
       "display_name": "Orange",
+      "group_id": "fruits",
       "portion_g": 100.0,
+      "portion_description": "100 g",
       "fdc_id": 169097,
       "fdc_description": "Oranges, raw, all commercial varieties",
-      "per_100g": { "vitamin_c": 53.2, "thiamin": 0.087, "vitamin_a": 11.0 },
-      "sources": ["usda_fdc_sr_legacy"],
+      "per_100g": {
+        "vitamin_c": 53.2,
+        "vitamin_a": 11.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
       "todo_verify": []
     },
     {
       "id": "potato",
       "display_name": "Baked potato",
+      "group_id": "vegetables",
       "portion_g": 100.0,
+      "portion_description": "100 g",
       "fdc_id": 170093,
       "fdc_description": "Potatoes, baked, flesh and skin, without salt",
-      "per_100g": { "vitamin_c": 9.6, "thiamin": 0.064, "vitamin_a": 1.0 },
-      "sources": ["usda_fdc_sr_legacy"],
+      "per_100g": {
+        "vitamin_c": 9.6,
+        "vitamin_a": 1.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
       "todo_verify": []
     },
     {
       "id": "carrot",
       "display_name": "Carrot",
+      "group_id": "vegetables",
       "portion_g": 100.0,
+      "portion_description": "100 g",
       "fdc_id": 170393,
       "fdc_description": "Carrots, raw",
-      "per_100g": { "vitamin_c": 5.9, "thiamin": 0.066, "vitamin_a": 835.0 },
-      "sources": ["usda_fdc_sr_legacy"],
+      "per_100g": {
+        "vitamin_c": 5.9,
+        "vitamin_a": 835.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
       "todo_verify": []
     },
     {
       "id": "lentils",
       "display_name": "Lentils",
+      "group_id": "legumes",
       "portion_g": 100.0,
+      "portion_description": "100 g",
       "fdc_id": 172421,
       "fdc_description": "Lentils, mature seeds, cooked, boiled, without salt",
-      "per_100g": { "vitamin_c": 1.5, "thiamin": 0.169, "vitamin_a": 0.0 },
-      "sources": ["usda_fdc_sr_legacy"],
+      "per_100g": {
+        "vitamin_c": 1.5,
+        "vitamin_a": 0.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
       "todo_verify": []
     },
     {
       "id": "white_rice",
       "display_name": "White rice (unenriched)",
+      "group_id": "grains",
       "portion_g": 100.0,
+      "portion_description": "100 g",
       "fdc_id": 169757,
       "fdc_description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
-      "per_100g": { "vitamin_c": 0.0, "thiamin": 0.02, "vitamin_a": 0.0 },
-      "sources": ["usda_fdc_sr_legacy"],
+      "per_100g": {
+        "vitamin_c": 0.0,
+        "vitamin_a": 0.0
+      },
+      "sources": [
+        "usda_fdc_sr_legacy"
+      ],
       "todo_verify": []
     }
   ]

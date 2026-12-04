@@ -31,7 +31,7 @@ func test_food_only_affects_its_nutrients() -> void:
 	var v := Villager.new(db)
 	v.eat(db.get_food("grain"))
 	assert_almost_eq(v.get_store("vitamin_c"), 1000.0, 0.001)
-	assert_almost_eq(v.get_store("thiamin"), 30.0, 0.001)  # already at max
+	assert_false(v.stores.has("protein"), "protein is tracked by intake, not a store")
 
 
 func test_daily_menu_offsets_loss() -> void:

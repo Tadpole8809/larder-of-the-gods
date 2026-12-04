@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "orange_grove",
+      "display_name": "Orange grove",
+      "food_id": "orange",
+      "portions_per_day": 10,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "potato_field",
+      "display_name": "Potato field",
+      "food_id": "potato",
+      "portions_per_day": 10,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "carrot_bed",
+      "display_name": "Carrot bed",
+      "food_id": "carrot",
+      "portions_per_day": 10,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "lentil_plot",
+      "display_name": "Lentil plot",
+      "food_id": "lentils",
+      "portions_per_day": 10,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    },
+    {
+      "id": "rice_paddy",
+      "display_name": "Rice paddy",
+      "food_id": "white_rice",
+      "portions_per_day": 10,
+      "todo_verify": [
+        "portions_per_day"
+      ]
+    }
+  ]
+}

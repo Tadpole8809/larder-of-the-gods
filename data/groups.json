@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "grains",
+      "display_name": "Grains"
+    },
+    {
+      "id": "legumes",
+      "display_name": "Legumes"
+    },
+    {
+      "id": "nuts_seeds",
+      "display_name": "Nuts and seeds"
+    },
+    {
+      "id": "vegetables",
+      "display_name": "Vegetables"
+    },
+    {
+      "id": "fruits",
+      "display_name": "Fruits"
+    },
+    {
+      "id": "animal_foods",
+      "display_name": "Animal foods"
+    }
+  ]
+}

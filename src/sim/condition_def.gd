@@ -28,12 +28,15 @@ static func from_dict(d: Dictionary) -> ConditionDef:
 	return c
 
 
-func validate(known_nutrients: Array[String]) -> Array[String]:
+func validate(nutrients: Dictionary[String, NutrientDef]) -> Array[String]:
 	var errors: Array[String] = []
 	if id.is_empty():
 		errors.append("condition has no id")
-	if not known_nutrients.has(nutrient_id):
+	var n: NutrientDef = nutrients.get(nutrient_id)
+	if n == null:
 		errors.append("condition '%s': unknown nutrient '%s'" % [id, nutrient_id])
+	elif not n.has_store:
+		errors.append("condition '%s': nutrient '%s' has no body store" % [id, nutrient_id])
 	if threshold <= 0.0:
 		errors.append("condition '%s': threshold must be > 0" % id)
 	if onset_days < 1 or recovery_days < 1:
